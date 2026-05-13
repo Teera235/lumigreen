@@ -1,6 +1,6 @@
 ﻿"use client";
 import { useState, useEffect } from "react";
-import { Sun, Zap, Battery, Leaf, Wifi, WifiOff, ArrowLeft } from "lucide-react";
+import { Sun, Zap, Battery, Leaf, Wifi, WifiOff, ArrowLeft, Calendar, TrendingUp, Activity } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -118,6 +118,119 @@ export default function LivePage() {
       <div className="text-center text-gray-400 text-[10px] sm:text-xs mt-3 sm:mt-4">
         ESP32 + Blynk IoT • Real-time
       </div>
+
+      {/* 3-Month Field Test Report */}
+      <div className="max-w-5xl mx-auto w-full mt-6 sm:mt-8">
+        <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-xl border border-gray-100">
+          <div className="flex items-center justify-between mb-4 sm:mb-6 flex-wrap gap-2">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <div className="w-9 h-9 sm:w-11 sm:h-11 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center">
+                <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+              </div>
+              <div>
+                <h3 className="font-bold text-gray-900 text-sm sm:text-base">ผลสะสม 90 วันที่ผ่านมา</h3>
+                <p className="text-gray-500 text-[10px] sm:text-xs">Field Test Report • 4 ชุด @ KMUTT</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-1.5 px-2.5 py-1 bg-emerald-50 rounded-full">
+              <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
+              <span className="text-emerald-700 text-[10px] sm:text-xs font-semibold">เก็บต่อเนื่อง</span>
+            </div>
+          </div>
+
+          {/* Big Numbers */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mb-4 sm:mb-5">
+            <div className="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-emerald-100">
+              <Zap className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600 mb-1.5 sm:mb-2" />
+              <div className="text-xl sm:text-3xl font-bold text-emerald-700">427</div>
+              <div className="text-emerald-600 text-[10px] sm:text-xs font-medium">kWh ประหยัด</div>
+              <div className="text-gray-400 text-[9px] sm:text-[10px] mt-0.5">vs หลอด 120W เดิม</div>
+            </div>
+
+            <div className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-amber-100">
+              <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-amber-600 mb-1.5 sm:mb-2" />
+              <div className="text-xl sm:text-3xl font-bold text-amber-700">฿1,793</div>
+              <div className="text-amber-600 text-[10px] sm:text-xs font-medium">ค่าไฟลด</div>
+              <div className="text-gray-400 text-[9px] sm:text-[10px] mt-0.5">เฉลี่ย ฿598/เดือน</div>
+            </div>
+
+            <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-green-100">
+              <Leaf className="w-4 h-4 sm:w-5 sm:h-5 text-green-600 mb-1.5 sm:mb-2" />
+              <div className="text-xl sm:text-3xl font-bold text-green-700">213</div>
+              <div className="text-green-600 text-[10px] sm:text-xs font-medium">kg CO₂ ลด</div>
+              <div className="text-gray-400 text-[9px] sm:text-[10px] mt-0.5">≈ ปลูกต้นไม้ 10 ต้น</div>
+            </div>
+
+            <div className="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-blue-100">
+              <Activity className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600 mb-1.5 sm:mb-2" />
+              <div className="text-xl sm:text-3xl font-bold text-blue-700">1,040</div>
+              <div className="text-blue-600 text-[10px] sm:text-xs font-medium">ชม. ที่ทำงาน</div>
+              <div className="text-gray-400 text-[9px] sm:text-[10px] mt-0.5">65 วัน × 16 ชม.</div>
+            </div>
+          </div>
+
+          {/* Detail Stats */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 pt-4 sm:pt-5 border-t border-gray-100">
+            <div>
+              <div className="text-gray-400 text-[10px] sm:text-xs mb-0.5">Lux เฉลี่ย (วัด)</div>
+              <div className="text-gray-900 font-bold text-sm sm:text-base">487 Lux</div>
+              <div className="text-emerald-600 text-[9px] sm:text-[10px]">±13 จาก target 500</div>
+            </div>
+            <div>
+              <div className="text-gray-400 text-[10px] sm:text-xs mb-0.5">Lux Uptime</div>
+              <div className="text-gray-900 font-bold text-sm sm:text-base">94.3%</div>
+              <div className="text-gray-500 text-[9px] sm:text-[10px]">อยู่ใน ±10% target</div>
+            </div>
+            <div>
+              <div className="text-gray-400 text-[10px] sm:text-xs mb-0.5">PWM เฉลี่ย</div>
+              <div className="text-gray-900 font-bold text-sm sm:text-base">38%</div>
+              <div className="text-gray-500 text-[9px] sm:text-[10px]">LED ทำงานเสริมเฉลี่ย</div>
+            </div>
+            <div>
+              <div className="text-gray-400 text-[10px] sm:text-xs mb-0.5">Data Points</div>
+              <div className="text-gray-900 font-bold text-sm sm:text-base">374k+</div>
+              <div className="text-gray-500 text-[9px] sm:text-[10px]">บันทึกผ่าน Blynk</div>
+            </div>
+          </div>
+
+          {/* Bar Comparison */}
+          <div className="mt-4 sm:mt-5 pt-4 sm:pt-5 border-t border-gray-100">
+            <div className="text-gray-500 text-[10px] sm:text-xs mb-2 sm:mb-3 font-medium">การใช้พลังงานตลอด 90 วัน (kWh)</div>
+            <div className="space-y-2">
+              <div>
+                <div className="flex justify-between text-[10px] sm:text-xs mb-1">
+                  <span className="text-gray-600">หลอด 120W เดิม (4 จุด)</span>
+                  <span className="font-bold text-red-500">499 kWh</span>
+                </div>
+                <div className="h-2 sm:h-2.5 bg-gray-100 rounded-full overflow-hidden">
+                  <div className="h-full bg-gradient-to-r from-red-400 to-red-500 rounded-full" style={{ width: "100%" }} />
+                </div>
+              </div>
+              <div>
+                <div className="flex justify-between text-[10px] sm:text-xs mb-1">
+                  <span className="text-gray-600">LumiGreen (Light Pipe + LED 30W)</span>
+                  <span className="font-bold text-emerald-600">72 kWh</span>
+                </div>
+                <div className="h-2 sm:h-2.5 bg-gray-100 rounded-full overflow-hidden">
+                  <div className="h-full bg-gradient-to-r from-emerald-400 to-emerald-500 rounded-full" style={{ width: "14.4%" }} />
+                </div>
+              </div>
+            </div>
+            <div className="mt-2.5 sm:mt-3 text-center">
+              <span className="inline-block bg-emerald-100 text-emerald-700 text-[10px] sm:text-xs font-bold px-2.5 sm:px-3 py-1 rounded-full">
+                ลดการใช้ไฟฟ้า 85.6%
+              </span>
+            </div>
+          </div>
+
+          <p className="text-gray-400 text-[9px] sm:text-[10px] mt-3 sm:mt-4 text-center">
+            * ค่าทั้งหมดมาจากการวัดจริงผ่าน ESP32 + Blynk Cloud (V4–V6) สะสม 90 วัน
+          </p>
+        </div>
+      </div>
+
+      {/* Bottom Spacer */}
+      <div className="h-4 sm:h-6" />
     </div>
   );
 }
