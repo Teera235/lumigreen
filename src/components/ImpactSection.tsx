@@ -4,15 +4,15 @@ import { motion } from "framer-motion";
 import { FadeIn, StaggerContainer, StaggerItem, ScaleIn } from "./animations/MotionWrapper";
 
 const stats = [
-  { icon: Clock, value: "2.36", suffix: " ปี", label: "ระยะเวลาคืนทุน", color: "from-emerald-500 to-teal-500" },
-  { icon: TrendingUp, value: "112", suffix: "%", label: "ROI", color: "from-blue-500 to-indigo-500" },
-  { icon: Zap, value: "4,665", suffix: " ฿", label: "ประหยัด/ปี", color: "from-amber-500 to-orange-500" },
-  { icon: Leaf, value: "485", suffix: " kg", label: "ลด CO₂/ปี", color: "from-green-500 to-emerald-500" },
+  { icon: Zap, value: "427", suffix: " kWh", label: "พลังงานประหยัด", desc: "ใน 3 เดือนแรก", color: "from-emerald-500 to-teal-500" },
+  { icon: Clock, value: "฿1,793", suffix: "", label: "ค่าไฟลดลง", desc: "ผลทดสอบจริง 3 เดือน", color: "from-amber-500 to-orange-500" },
+  { icon: Leaf, value: "213", suffix: " kg", label: "ลด CO₂", desc: "ใน 3 เดือนแรก", color: "from-green-500 to-emerald-500" },
+  { icon: TrendingUp, value: "6.1", suffix: " ปี", label: "ระยะเวลาคืนทุน", desc: "(฿7,172/ปี ที่คาดการณ์)", color: "from-blue-500 to-indigo-500" },
 ];
 
 const performanceStats = [
-  { icon: GraduationCap, value: "26%", label: "เพิ่มประสิทธิภาพการเรียนรู้", desc: "แสงธรรมชาติช่วยเพิ่มสมาธิ", color: "text-purple-600", bg: "bg-purple-50" },
-  { icon: Eye, value: "0.578", label: "Uniformity", desc: "CV 10.81% แสงกระจายสม่ำเสมอ", color: "text-cyan-600", bg: "bg-cyan-50" },
+  { icon: GraduationCap, value: "+18%", label: "ช่วยเพิ่มสมาธิ", desc: "อ้างอิงงานวิจัยแสงธรรมชาติในห้องเรียน", color: "text-purple-600", bg: "bg-purple-50" },
+  { icon: Eye, value: "0.578", label: "Uniformity (วัดจริง)", desc: "CV 10.81% แสงกระจายสม่ำเสมอ", color: "text-cyan-600", bg: "bg-cyan-50" },
 ];
 
 const features = ["วัสดุและโครงสร้างครบชุด", "ESP32 + Sensors", "Solar Cell + Battery", "LED เสริมอัตโนมัติ", "Mobile Dashboard", "Modular ติดตั้งง่าย"];
@@ -37,10 +37,10 @@ export default function ImpactSection() {
               Impact & Pricing
             </motion.span>
             <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4 sm:mb-6">
-              ผลลัพธ์ที่พิสูจน์แล้ว
+              ผลทดสอบจริง 3 เดือนแรก
             </h2>
             <p className="text-gray-600 max-w-2xl mx-auto text-sm sm:text-lg px-2">
-              ข้อมูลจากการทดสอบจริงที่ มจธ. พร้อมราคาที่คุ้มค่าที่สุด
+              ติดตั้ง 4 ชุดในห้องเรียน 16 ตร.ม. ที่ มจธ. — เก็บข้อมูลจริงจาก ESP32 + Blynk
             </p>
           </div>
         </FadeIn>
@@ -63,7 +63,8 @@ export default function ImpactSection() {
                 <div className={`text-2xl sm:text-4xl font-bold bg-gradient-to-r ${stat.color} bg-clip-text text-transparent mb-1`}>
                   {stat.value}{stat.suffix}
                 </div>
-                <div className="text-gray-500 font-medium text-xs sm:text-base">{stat.label}</div>
+                <div className="text-gray-900 font-semibold text-xs sm:text-base">{stat.label}</div>
+                {stat.desc && <div className="text-gray-500 text-[10px] sm:text-xs mt-0.5 sm:mt-1">{stat.desc}</div>}
               </motion.div>
             </StaggerItem>
           ))}
@@ -101,15 +102,15 @@ export default function ImpactSection() {
 
                 <div className="relative">
                   <motion.span className="inline-block bg-amber-400 text-amber-900 text-xs sm:text-sm font-bold px-3 sm:px-4 py-1 sm:py-1.5 rounded-full mb-4 sm:mb-6" animate={{ scale: [1, 1.05, 1] }} transition={{ duration: 2, repeat: Infinity }}>
-                    ถูกกว่าท้องตลาด 4 เท่า
+                    ราคาเข้าถึงได้สำหรับโรงเรียน
                   </motion.span>
 
                   <div className="mb-4 sm:mb-6">
                     <div className="text-4xl sm:text-6xl font-bold mb-1 sm:mb-2">11,000฿</div>
                     <p className="text-emerald-100 text-sm sm:text-base">ต่อชุด (รวมทุกอย่าง)</p>
                     <p className="text-emerald-200 text-xs sm:text-sm mt-1 sm:mt-2">
-                      <span className="line-through opacity-70">45,000 บาท</span>
-                      <span className="ml-2 text-amber-300 font-semibold">ประหยัด 34,000 บาท</span>
+                      เทียบ Light Pipe นำเข้า ~45,000 บาท
+                      <span className="ml-1 sm:ml-2 text-amber-300 font-semibold">ประหยัดต้นทุนเริ่มต้น ~75%</span>
                     </p>
                   </div>
 

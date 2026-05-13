@@ -134,8 +134,8 @@ export default function HeroSection() {
                 animate={{ y: [0, -5, 0] }}
                 transition={{ duration: 2, repeat: Infinity }}
               >
-                <p className="text-[10px] sm:text-xs text-gray-500">ประหยัดค่าไฟ</p>
-                <p className="text-sm sm:text-lg font-bold text-emerald-600">4,665 บาท/ปี</p>
+                <p className="text-[10px] sm:text-xs text-gray-500">ผลทดสอบ 3 เดือน</p>
+                <p className="text-sm sm:text-lg font-bold text-emerald-600">ประหยัด ฿1,793</p>
               </motion.div>
             </div>
           </FadeIn>

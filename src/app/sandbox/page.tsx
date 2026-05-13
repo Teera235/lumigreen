@@ -14,13 +14,14 @@ const OLD_POWER = 120;
 const NEW_LED_POWER = 30;
 const LIGHTPIPE_CONTRIBUTION = 0.6;
 const HOURS_PER_DAY = 16;
-const DAYS_PER_YEAR = 260;
+// 3 เดือนที่ใช้งานจริง = ประมาณ 65 วันทำงาน (13 สัปดาห์ × 5 วัน)
+const DAYS_USED = 65;
 const ELEC_RATE = 4.2;
 const EF = 0.4999;
 
-const OLD_ENERGY_KWH = (OLD_POWER * HOURS_PER_DAY * DAYS_PER_YEAR) / 1000;
+const OLD_ENERGY_KWH = (OLD_POWER * HOURS_PER_DAY * DAYS_USED) / 1000;
 const AVG_LED_USAGE = NEW_LED_POWER * (1 - LIGHTPIPE_CONTRIBUTION * 0.7);
-const NEW_ENERGY_KWH = (AVG_LED_USAGE * HOURS_PER_DAY * DAYS_PER_YEAR) / 1000;
+const NEW_ENERGY_KWH = (AVG_LED_USAGE * HOURS_PER_DAY * DAYS_USED) / 1000;
 const SAVED_ENERGY_KWH = OLD_ENERGY_KWH - NEW_ENERGY_KWH;
 const SAVED_COST = SAVED_ENERGY_KWH * ELEC_RATE;
 const OLD_CO2 = OLD_ENERGY_KWH * EF;
@@ -185,6 +186,7 @@ export default function SandboxPage() {
         <div className="text-center">
           <h1 className="text-3xl font-bold text-gray-800">Sandbox Room Analysis</h1>
           <p className="text-gray-500 mt-1">ห้องทดสอบ {ROOM_SIZE} ตร.ม. • Light Pipe + Smart LED {NEW_LED_POWER}W</p>
+          <p className="text-emerald-600 text-sm mt-1 font-medium">📅 ผลรวมใน 3 เดือนแรก ({DAYS_USED} วันทำงาน)</p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-6">
@@ -233,9 +235,9 @@ export default function SandboxPage() {
                   <div className="text-red-500 font-bold text-sm mb-3">❌ ระบบเดิม</div>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between"><span className="text-gray-500">หลอดไฟ</span><span className="font-bold">{OLD_POWER}W</span></div>
-                    <div className="flex justify-between"><span className="text-gray-500">ไฟฟ้า/ปี</span><span className="font-bold text-red-500">{OLD_ENERGY_KWH.toFixed(0)} kWh</span></div>
-                    <div className="flex justify-between"><span className="text-gray-500">ค่าไฟ/ปี</span><span className="font-bold text-red-500">฿{(OLD_ENERGY_KWH * ELEC_RATE).toFixed(0)}</span></div>
-                    <div className="flex justify-between"><span className="text-gray-500">CO₂/ปี</span><span className="font-bold text-red-500">{OLD_CO2.toFixed(1)} kg</span></div>
+                    <div className="flex justify-between"><span className="text-gray-500">ไฟฟ้า/3ด.</span><span className="font-bold text-red-500">{OLD_ENERGY_KWH.toFixed(0)} kWh</span></div>
+                    <div className="flex justify-between"><span className="text-gray-500">ค่าไฟ/3ด.</span><span className="font-bold text-red-500">฿{(OLD_ENERGY_KWH * ELEC_RATE).toFixed(0)}</span></div>
+                    <div className="flex justify-between"><span className="text-gray-500">CO₂/3ด.</span><span className="font-bold text-red-500">{OLD_CO2.toFixed(1)} kg</span></div>
                   </div>
                 </div>
                 
@@ -243,9 +245,9 @@ export default function SandboxPage() {
                   <div className="text-emerald-500 font-bold text-sm mb-3">✅ LumiGreen</div>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between"><span className="text-gray-500">Light Pipe</span><span className="font-bold text-emerald-600">+60%</span></div>
-                    <div className="flex justify-between"><span className="text-gray-500">ไฟฟ้า/ปี</span><span className="font-bold text-emerald-500">{NEW_ENERGY_KWH.toFixed(0)} kWh</span></div>
-                    <div className="flex justify-between"><span className="text-gray-500">ค่าไฟ/ปี</span><span className="font-bold text-emerald-500">฿{(NEW_ENERGY_KWH * ELEC_RATE).toFixed(0)}</span></div>
-                    <div className="flex justify-between"><span className="text-gray-500">CO₂/ปี</span><span className="font-bold text-emerald-500">{NEW_CO2.toFixed(1)} kg</span></div>
+                    <div className="flex justify-between"><span className="text-gray-500">ไฟฟ้า/3ด.</span><span className="font-bold text-emerald-500">{NEW_ENERGY_KWH.toFixed(1)} kWh</span></div>
+                    <div className="flex justify-between"><span className="text-gray-500">ค่าไฟ/3ด.</span><span className="font-bold text-emerald-500">฿{(NEW_ENERGY_KWH * ELEC_RATE).toFixed(0)}</span></div>
+                    <div className="flex justify-between"><span className="text-gray-500">CO₂/3ด.</span><span className="font-bold text-emerald-500">{NEW_CO2.toFixed(1)} kg</span></div>
                   </div>
                 </div>
               </div>
@@ -255,19 +257,19 @@ export default function SandboxPage() {
               <div className="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl p-4 text-white shadow-lg">
                 <Zap className="w-6 h-6 mb-2 opacity-80" />
                 <div className="text-3xl font-bold">{animatedValues.energy.toFixed(0)}</div>
-                <div className="text-white/70 text-xs">kWh/ปี ประหยัด</div>
+                <div className="text-white/70 text-xs">kWh/3ด. ประหยัด</div>
               </div>
               
               <div className="bg-gradient-to-br from-amber-500 to-orange-500 rounded-2xl p-4 text-white shadow-lg">
                 <DollarSign className="w-6 h-6 mb-2 opacity-80" />
                 <div className="text-3xl font-bold">฿{animatedValues.cost.toFixed(0)}</div>
-                <div className="text-white/70 text-xs">บาท/ปี ประหยัด</div>
+                <div className="text-white/70 text-xs">บาท/3ด. ประหยัด</div>
               </div>
               
               <div className="bg-gradient-to-br from-teal-500 to-cyan-600 rounded-2xl p-4 text-white shadow-lg">
                 <Leaf className="w-6 h-6 mb-2 opacity-80" />
                 <div className="text-3xl font-bold">{animatedValues.co2.toFixed(0)}</div>
-                <div className="text-white/70 text-xs">kg CO₂/ปี ลด</div>
+                <div className="text-white/70 text-xs">kg CO₂/3ด. ลด</div>
               </div>
             </div>
           </div>
@@ -277,7 +279,7 @@ export default function SandboxPage() {
         <div className="bg-white rounded-3xl p-6 shadow-xl border border-gray-100">
           <h2 className="text-lg font-bold text-gray-700 mb-4 flex items-center gap-2">
             <TrendingDown className="w-5 h-5 text-emerald-500" />
-            ถ้าขยายไป 10 / 50 / 100 ห้อง
+            ถ้าขยายไป 10 / 50 / 100 ห้อง (ใน 3 เดือน)
           </h2>
           
           <div className="grid grid-cols-3 gap-4">
@@ -285,9 +287,9 @@ export default function SandboxPage() {
               <div key={rooms} className="bg-gradient-to-br from-gray-50 to-emerald-50 rounded-2xl p-4 border border-emerald-100 text-center">
                 <div className="text-3xl font-bold text-emerald-600 mb-2">{rooms} ห้อง</div>
                 <div className="space-y-1 text-sm">
-                  <div>⚡ <span className="font-bold">{((SAVED_ENERGY_KWH * rooms)/1000).toFixed(1)}</span> MWh/ปี</div>
-                  <div>💰 <span className="font-bold text-amber-600">฿{((SAVED_COST * rooms)/1000).toFixed(0)}k</span>/ปี</div>
-                  <div>🌱 <span className="font-bold text-teal-600">{((SAVED_CO2 * rooms)/1000).toFixed(2)}</span> ตัน CO₂</div>
+                  <div>⚡ <span className="font-bold">{(SAVED_ENERGY_KWH * rooms).toFixed(0)}</span> kWh/3ด.</div>
+                  <div>💰 <span className="font-bold text-amber-600">฿{((SAVED_COST * rooms)/1000).toFixed(1)}k</span>/3ด.</div>
+                  <div>🌱 <span className="font-bold text-teal-600">{(SAVED_CO2 * rooms).toFixed(0)}</span> kg CO₂</div>
                 </div>
               </div>
             ))}
