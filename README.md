@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<p align="center">
+  <img src="docs/images/hero.png" alt="LumiGreen: daylight through recycled cans, topped up by PID controlled LEDs" width="100%">
+</p>
 
-## Getting Started
+<p align="center">
+  <img alt="control" src="https://img.shields.io/badge/control-PID%20500%20lux-222222?style=flat-square">
+  <img alt="board" src="https://img.shields.io/badge/board-ESP32-222222?style=flat-square">
+  <img alt="IoT" src="https://img.shields.io/badge/IoT-Blynk-222222?style=flat-square">
+  <img alt="web" src="https://img.shields.io/badge/web-Next.js%2016-222222?style=flat-square">
+</p>
 
-First, run the development server:
+<p align="center">
+  <b>A daylight pipe made from used aluminium cans and recycled PET, with LEDs that only add what the sun does not provide.</b><br>
+  Hardware concept, PID lighting control and a live web dashboard.
+</p>
+
+---
+
+## Why this exists
+
+Lighting is a steady part of a school building's electricity bill, and much of it runs in daytime, when there is free light on the roof. Commercial light pipes bring that light indoors, but they are expensive.
+
+LumiGreen builds the pipe from waste: a dome made from recycled PET bottles collects sunlight, and a tube lined with cut aluminium cans reflects it down into the room. A 30 degree bend keeps direct heat out while still passing light. Daylight changes with clouds and time of day, so LED lights fill the gap, controlled to hold the room at a steady 500 lux.
+
+## How it works
+
+![Sunlight plus PID controlled LED light, measured by an LDR, held at 500 lux. Diagram by the author.](docs/images/control_loop.png)
+
+1. **Collect.** The PET dome and can lined pipe bring daylight into the room.
+2. **Measure.** An LDR reads the light level in the room.
+3. **Control.** An ESP32 runs a PID loop with a 500 lux setpoint and sets the LED brightness by PWM. When the sun is strong, the LEDs dim; when a cloud passes, they brighten.
+4. **Report.** Lux, PWM duty, power, energy used and saved, cost and CO₂ are sent to Blynk and shown on the web dashboard every 2 seconds.
+
+## Features
+
+- **Steady light, not flicker.** The loop holds 500 lux and shows the error in lux on the dashboard (green within ±50).
+- **Live dashboard.** `/live` reads the device through the Blynk HTTP API.
+- **Sandbox and ROI calculator.** Estimate savings, payback and five year ROI from the number of lamps, wattage, hours and tariff. CO₂ uses 0.4857 kg/kWh.
+- **Installable web app (PWA)** with a 3D room model.
+
+<p align="center">
+  <img src="public/dashboard.png" alt="LumiGreen dashboard" width="49%">
+  <img src="public/pipe-diagram.png" alt="Light pipe diagram" width="49%">
+</p>
+
+## Quickstart
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+echo "NEXT_PUBLIC_BLYNK_TOKEN=<your device token>" > .env.local
+npm run dev        # http://localhost:3000, live data at /live
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The dashboard reads these Blynk virtual pins: V1 lux, V2 PWM, V3 current, V4 power, V5 energy, V7 energy saved, V8 cost, V9 saved baht, V6 error, V10 setpoint, V11 CO₂, V12 CO₂ saved.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Repository layout
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/app/            pages: home, /live, /sandbox
+src/components/     dashboard, ROI calculator, product sections
+public/             images, demo video, PWA icons, 3D room model
+```
 
-## Learn More
+## Limitations and next steps
 
-To learn more about Next.js, take a look at the following resources:
+- The ESP32 firmware is not in this repository yet.
+- The Blynk device token is read on the client, so anyone who loads `/live` can see it. A small server route that proxies Blynk would keep it private.
+- An LDR is a rough lux sensor. A calibrated sensor such as a BH1750 would make the 500 lux setpoint mean the same thing in every room.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Credits
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Built by Teerathap Yaisungnoen at KMUTT.
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+No license file yet. All rights reserved until one is added.
