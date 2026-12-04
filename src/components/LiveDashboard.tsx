@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { FadeIn } from "./animations/MotionWrapper";
 import { Sun, Zap, Battery, TrendingDown, Leaf, Activity, Wifi, WifiOff, RefreshCw, Sparkles } from "lucide-react";
 
-const BLYNK_TOKEN = "O9C2s8T0nrrOmFjShVi-S9YsH4KUMSKs";
+const BLYNK_TOKEN = process.env.NEXT_PUBLIC_BLYNK_TOKEN ?? "";
 const BLYNK_SERVER = "https://blynk.cloud/external/api";
 
 interface SensorData { lux: number; pwm: number; current: number; power: number; energy: number; energySaved: number; energyCost: number; energySavedBaht: number; error: number; setpoint: number; co2Emission: number; co2Saved: number; }
