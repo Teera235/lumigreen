@@ -4,7 +4,7 @@ import { Sun, Zap, Battery, Leaf, Wifi, WifiOff, ArrowLeft, Calendar, TrendingUp
 import Link from "next/link";
 import Image from "next/image";
 
-const BLYNK_TOKEN = "O9C2s8T0nrrOmFjShVi-S9YsH4KUMSKs";
+const BLYNK_TOKEN = process.env.NEXT_PUBLIC_BLYNK_TOKEN ?? "";
 const BLYNK_API = "https://blynk.cloud/external/api";
 
 export default function LivePage() {
