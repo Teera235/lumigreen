@@ -1,6 +1,7 @@
 <p align="center">
-  <img src="docs/images/hero.png" alt="LumiGreen: daylight through recycled cans, topped up by PID controlled LEDs" width="100%">
+  <img src="public/product-sample.png" alt="The LumiGreen light pipe and its phone app" width="100%">
 </p>
+<p align="center"><sub>The LumiGreen light pipe kit and its app.</sub></p>
 
 <p align="center">
   <img alt="control" src="https://img.shields.io/badge/control-PID%20500%20lux-222222?style=flat-square">
@@ -23,6 +24,8 @@ Lighting is a steady part of a school building's electricity bill, and much of i
 LumiGreen builds the pipe from waste: a dome made from recycled PET bottles collects sunlight, and a tube lined with cut aluminium cans reflects it down into the room. A 30 degree bend keeps direct heat out while still passing light. Daylight changes with clouds and time of day, so LED lights fill the gap, controlled to hold the room at a steady 500 lux.
 
 ## How it works
+
+<img src="docs/images/hero.png" alt="LumiGreen: daylight through recycled cans, topped up by PID controlled LEDs" width="100%">
 
 ![Sunlight plus PID controlled LED light, measured by an LDR, held at 500 lux. Diagram by the author.](docs/images/control_loop.png)
 
