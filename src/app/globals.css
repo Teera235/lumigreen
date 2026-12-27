@@ -1,0 +1,202 @@
+/* Colour is reserved for light: yellow is daylight, blue is LED. Green marks things you can press. */
+:root {
+  --sun: #ffd42e;
+  --led: #a8d4f5;
+  --led-deep: #3f9be0;
+  --can: #c6ccd0;
+  --press: #0b6b45;
+  --quiet: #565c60;
+  --gutter: clamp(20px, 5vw, 72px);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #000;
+  font: 400 1.0625rem/1.7 "Bai Jamjuree", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1, h2, h3, p, dl, dd, figure, table { margin: 0; }
+
+h1, h2 { font-weight: 700; line-height: 1.25; text-wrap: balance; }
+h2 { font-size: clamp(1.75rem, 3.2vw, 2.6rem); }
+h3 { font-size: 1.25rem; font-weight: 600; margin: 56px 0 8px; }
+
+a { color: var(--press); text-underline-offset: 4px; }
+
+:focus-visible { outline: 3px solid var(--press); outline-offset: 3px; }
+
+.keep { white-space: nowrap; }
+.wrap { max-width: 1440px; margin-inline: auto; padding-inline: var(--gutter); }
+.note { color: var(--quiet); font-size: 0.9375rem; max-width: 62ch; }
+.lead { font-size: 1.25rem; line-height: 1.6; max-width: 46ch; }
+
+/* header and footer */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 32px;
+  padding: 20px var(--gutter);
+}
+.wordmark { font-size: 1.375rem; font-weight: 700; color: #000; text-decoration: none; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 26px; }
+.site-header nav a { color: #000; text-decoration: none; padding: 8px 0; }
+.site-header nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-top: clamp(72px, 10vw, 140px);
+  padding-block: 28px 48px;
+}
+
+/* simulator */
+.sim-stage { position: relative; }
+.sim-copy {
+  position: absolute;
+  z-index: 1;
+  left: var(--gutter);
+  top: 1.2vw;
+  width: 41vw;
+}
+.sim-copy h1 { font-size: clamp(1.9rem, 3.7vw, 4rem); line-height: 1.22; max-width: 11em; }
+.sim-copy p { margin-top: 0.9vw; font-size: clamp(1rem, 1.3vw, 1.35rem); max-width: 34ch; }
+.sim-window { overflow: hidden; }
+.section-drawing { display: block; width: 100%; height: auto; }
+.callout path { stroke: #000; stroke-width: 1.5; fill: none; }
+.callout text { font: 500 16px "Bai Jamjuree", sans-serif; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+
+.sim-panel {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) 1fr;
+  gap: clamp(24px, 4vw, 64px);
+  padding: 32px var(--gutter) 20px;
+}
+.sim-controls label { display: flex; justify-content: space-between; font-weight: 600; }
+output { font-variant-numeric: tabular-nums; }
+.sim-controls dl { display: flex; justify-content: space-between; margin-top: 20px; }
+.sim-controls dt { color: var(--quiet); font-size: 0.9375rem; }
+.sim-controls dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.trace { align-self: end; }
+.trace-plot { position: relative; }
+.trace svg { display: block; width: 100%; height: 170px; border-bottom: 2px solid #000; }
+.trace-target {
+  position: absolute;
+  left: 0;
+  transform: translateY(calc(-100% - 2px));
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.trace figcaption { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 10px; font-size: 0.9375rem; }
+.trace i { display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px; }
+.trace i.line { height: 3px; background: #000; vertical-align: 4px; }
+
+.sim-note { padding-inline: var(--gutter); max-width: none; }
+
+/* controls */
+input[type="range"] {
+  appearance: none;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  background: linear-gradient(#000, #000) center / 100% 2px no-repeat;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--press);
+  box-shadow: 0 0 0 2px var(--press);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--press);
+  box-shadow: 0 0 0 2px var(--press);
+}
+button {
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--press);
+  color: #fff;
+  font: 600 1rem "Bai Jamjuree", sans-serif;
+  cursor: pointer;
+}
+button:hover { background: #084f33; }
+button:disabled { background: #e4e7e9; color: var(--quiet); cursor: default; }
+
+/* sections */
+main > section { padding-block: clamp(64px, 9vw, 120px) 0; scroll-margin-top: 0; }
+.split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px clamp(32px, 6vw, 96px); }
+
+.parts > div { display: grid; grid-template-columns: 11em 1fr; gap: 4px 24px; padding: 14px 0; }
+.parts dt { font-weight: 600; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 36px; }
+caption { text-align: left; font-weight: 600; padding-bottom: 6px; }
+td { padding: 11px 0; border-top: 1px solid #c9ced1; }
+td + td { text-align: right; white-space: nowrap; padding-left: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+tfoot td { border-top: 2px solid #000; font-weight: 700; }
+table + .note { margin-top: 14px; }
+
+/* calculator */
+#savings .lead { margin-top: 12px; }
+.calc { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px clamp(32px, 6vw, 96px); margin-top: 40px; }
+.field + .field { margin-top: 10px; }
+.field label { display: flex; justify-content: space-between; gap: 16px; }
+.field output { font-weight: 600; }
+.calc-result > p + p, .calc-result .bars + p { margin-top: 12px; }
+.calc-answer { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 700; line-height: 1.2; }
+.bars { margin: 32px 0 28px; }
+.bars > div { display: grid; grid-template-columns: 6em 1fr 6em; align-items: center; gap: 12px; }
+.bars > div + div { margin-top: 8px; }
+.bars span:last-child { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bars b { height: 34px; min-width: 2px; }
+.bar-old { background: var(--can); }
+.bar-new { background: var(--led); }
+
+/* live page */
+.live { min-height: 64vh; padding-top: clamp(40px, 8vw, 104px); }
+.live h1 { font-size: clamp(2.2rem, 6vw, 4.6rem); }
+.live .lead { margin-top: 16px; }
+.live table { max-width: 640px; margin-top: 72px; }
+.live .note { margin-top: 20px; }
+.gauge { position: relative; height: 56px; margin-top: 36px; border-bottom: 2px solid #000; }
+.gauge b { display: block; height: 100%; background: var(--sun); transition: width 0.4s; }
+.gauge i { position: absolute; top: -8px; bottom: 0; border-left: 2px dashed #000; font-style: normal; }
+.gauge span { position: absolute; top: calc(100% + 8px); left: 0; transform: translateX(-50%); white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .sim-copy { position: static; width: auto; padding: 12px var(--gutter) 20px; }
+  .sim-copy p { margin-top: 12px; }
+  /* Crop the drawing to the pipe instead of shrinking the whole room. */
+  .section-drawing { width: 1224px; margin-left: calc(50% - 782px); }
+  .sim-panel, .split, .calc { grid-template-columns: minmax(0, 1fr); }
+  .sim-panel { padding-top: 24px; }
+  .parts > div { grid-template-columns: 1fr; }
+  .site-header nav { gap: 0 20px; }
+  .bars > div { grid-template-columns: 5.4em 1fr 5em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .gauge b { transition: none; }
+}
