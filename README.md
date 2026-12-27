@@ -1,7 +1,7 @@
 <p align="center">
   <img src="docs/images/simulator.gif" alt="Cross section of a classroom: a cloud covers the sun, daylight in the pipe drops, and the LED brings the desk back to 500 lux" width="100%">
 </p>
-<p align="center"><sub>The home page. A cloud arrives, daylight falls, and the control loop brings the desk back to 500 lux.</sub></p>
+<p align="center"><sub>Preview of the redesigned site. A cloud arrives, daylight falls, and the control loop brings the desk back to 500 lux.</sub></p>
 
 <p align="center">
   <img alt="control" src="https://img.shields.io/badge/control-PID%20500%20lux-222222?style=flat-square">
@@ -16,6 +16,8 @@
 </p>
 
 ---
+
+> The site shown here is a redesign and is not deployed. Its code is in the [`redesign`](https://github.com/Teera235/lumigreen/tree/redesign) branch. The `main` branch still holds the first version.
 
 ## Why this exists
 
@@ -73,6 +75,8 @@ It also splits the saving, because the split matters: 374 kWh comes from replaci
 ## Quickstart
 
 ```bash
+git clone -b redesign https://github.com/Teera235/lumigreen
+cd lumigreen
 npm install
 cp env.example .env.local   # optional, for the live page
 npm run dev                  # http://localhost:3000
@@ -95,6 +99,8 @@ npm run dev                  # http://localhost:3000
 | V10 | setpoint, lux |
 
 ## Repository layout
+
+In the `redesign` branch:
 
 ```
 src/app/                 home page, /live, /api/live
