@@ -32,7 +32,7 @@ a { color: var(--press); text-underline-offset: 4px; }
 :focus-visible { outline: 3px solid var(--press); outline-offset: 3px; }
 
 .keep { white-space: nowrap; }
-.wrap { max-width: 1440px; margin-inline: auto; padding-inline: var(--gutter); }
+.wrap { padding-inline: var(--gutter); }
 .note { color: var(--quiet); font-size: 0.9375rem; max-width: 62ch; }
 .lead { font-size: 1.25rem; line-height: 1.6; max-width: 46ch; }
 
