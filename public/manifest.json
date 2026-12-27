@@ -1,0 +1,14 @@
+{
+  "name": "LumiGreen",
+  "short_name": "LumiGreen",
+  "description": "ท่อนำแสงจากกระป๋องใช้แล้ว พร้อม LED ที่เติมแสงให้ครบ 500 lux",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "th",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
